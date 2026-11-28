@@ -15,6 +15,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://consultorarzok.github.io/werchow-web/homenajes.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <title>Homenajes virtuales — Werchow</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,9 +113,10 @@
   <div class="container">
     <div class="section-head tributes-head" data-reveal>
       <h1>Homenajes virtuales</h1>
-      <p>Cada familia puede compartir un homenaje: una foto, una fecha y un mensaje para quienes ya no están.</p>
+      <p id="tributeLead">Cada familia puede compartir un homenaje: una foto, una fecha y un mensaje para quienes ya no están.</p>
     </div>
-    <span class="tribute-note" data-reveal>Vista de ejemplo. Toque una foto o un nombre para ver el homenaje completo</span>
+    <form class="tribute-search" id="tributeSearch" role="search" hidden><label for="tributeQ">Buscar un homenaje</label><div><input id="tributeQ" type="search" maxlength="60" placeholder="Nombre o apellido"><button class="btn btn-outline" type="submit">Buscar</button></div><p id="tributeStatus" role="status"></p></form>
+    <span class="tribute-note" id="tributeNote" data-reveal>Vista de ejemplo. Toque una foto o un nombre para ver el homenaje completo</span>
   </div>
 
   <div class="tribute-marquee" data-reveal>
@@ -190,7 +193,7 @@
     <button class="tribute-dialog-close" type="button" data-close aria-label="Cerrar">
       <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
-    <div class="tribute-dialog-photo"><img id="tdPhoto" src="" alt=""></div>
+    <div class="tribute-dialog-photo"><img id="tdPhoto" alt=""></div>
     <p class="tribute-dialog-name" id="tdName"></p>
     <p class="tribute-dialog-dates" id="tdDates"></p>
     <p class="tribute-dialog-message" id="tdMessage"></p>
@@ -253,6 +256,7 @@
   </div>
   <div class="container footer-bottom">
     <span>© 2026 Werchow. Todos los derechos reservados.</span>
+    <a href="panel.html" rel="nofollow">Acceso del personal</a>
     <a href="https://sepelios.werchow.com/" target="_blank" rel="noopener">sepelios.werchow.com</a>
   </div>
 </footer>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<title>Carga de homenajes — Werchow</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/panel.css">
+<script>
+(function(){try{var s=localStorage.getItem('werchow-theme');document.documentElement.setAttribute('data-theme',s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){}})();
+</script>
+</head>
+<body class="pn">
+<header class="pn-bar">
+  <div class="pn-wrap pn-bar-in">
+    <a href="index.html" class="pn-brand">Werchow <span>Carga de homenajes</span></a>
+    <button type="button" class="pn-link" id="salir" hidden>Salir</button>
+  </div>
+</header>
+
+<main class="pn-wrap">
+  <noscript><p>Esta página necesita JavaScript.</p></noscript>
+
+  <form id="ingreso" class="pn-card pn-login" autocomplete="off">
+    <h1>Acceso del personal</h1>
+    <p>Escriba la clave para cargar o corregir homenajes.</p>
+    <label for="clave">Clave</label>
+    <input id="clave" type="password" required autocapitalize="off" spellcheck="false">
+    <label class="pn-check"><input type="checkbox" id="verClave"> Mostrar la clave</label>
+    <p class="pn-msg" id="ingresoMsg" role="alert"></p>
+    <button class="pn-btn" type="submit">Ingresar</button>
+  </form>
+
+  <div id="panel" hidden>
+    <p class="pn-msg pn-aviso" id="aviso" role="status" tabindex="-1"></p>
+
+    <div class="pn-grid">
+      <form id="carga" class="pn-card" novalidate>
+        <h1 id="cargaTitulo">Nuevo homenaje</h1>
+
+        <label for="nombre">Nombre y apellido</label>
+        <input id="nombre" maxlength="90" required autocomplete="off">
+
+        <div class="pn-dos">
+          <div><label for="nacimiento">Fecha de nacimiento</label><input id="nacimiento" type="date" min="1880-01-01"></div>
+          <div><label for="fallecimiento">Fecha de fallecimiento</label><input id="fallecimiento" type="date" min="1880-01-01" required></div>
+        </div>
+
+        <label for="mensaje">Texto que acompaña <span class="pn-opc">(opcional)</span></label>
+        <textarea id="mensaje" rows="5" maxlength="800"></textarea>
+        <p class="pn-cuenta"><span id="cuenta">0</span> de 800</p>
+
+        <label for="foto">Foto</label>
+        <input id="foto" type="file" accept="image/jpeg,image/png,image/webp">
+        <fieldset id="encuadre" hidden>
+          <legend>Acomodar la foto</legend>
+          <label for="zoom">Acercar</label><input id="zoom" type="range" min="1" max="3" step="0.01" value="1">
+          <label for="px">Mover a los costados</label><input id="px" type="range" min="0" max="1" step="0.005" value="0.5">
+          <label for="py">Mover arriba o abajo</label><input id="py" type="range" min="0" max="1" step="0.005" value="0.35">
+        </fieldset>
+
+        <p class="pn-msg" id="cargaMsg" role="alert"></p>
+        <div class="pn-acciones">
+          <button class="pn-btn" type="submit" id="revisar">Revisar y publicar</button>
+          <button class="pn-btn pn-sec" type="button" id="limpiar">Limpiar</button>
+        </div>
+      </form>
+
+      <aside class="pn-card pn-vista" aria-label="Vista previa">
+        <h2>Así se va a ver</h2>
+        <div class="pn-retrato"><canvas id="lienzo" width="900" height="900" aria-label="Foto del homenaje"></canvas><img id="actual" alt="" hidden></div>
+        <p class="pn-v-nombre" id="vNombre">Nombre y apellido</p>
+        <p class="pn-v-fechas" id="vFechas"></p>
+        <p class="pn-v-msj" id="vMsj"></p>
+      </aside>
+    </div>
+
+    <section class="pn-card" aria-labelledby="listaTitulo">
+      <div class="pn-lista-cab">
+        <h2 id="listaTitulo">Homenajes cargados</h2>
+        <form id="buscar" role="search"><label for="q" class="pn-solo-lector">Buscar por nombre</label><input id="q" type="search" placeholder="Buscar por nombre"><button class="pn-btn pn-sec">Buscar</button></form>
+      </div>
+      <ul id="lista" class="pn-lista"></ul>
+    </section>
+  </div>
+</main>
+
+<dialog id="confirma" class="pn-dialog" aria-labelledby="cTitulo">
+  <h2 id="cTitulo"></h2>
+  <img id="cFoto" alt="" hidden>
+  <p id="cTexto"></p>
+  <div class="pn-acciones">
+    <button type="button" class="pn-btn" id="cSi"></button>
+    <button type="button" class="pn-btn pn-sec" id="cNo">Volver</button>
+  </div>
+</dialog>
+
+<script src="assets/panel.js"></script>
+</body>
+</html>

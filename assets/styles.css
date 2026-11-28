@@ -432,7 +432,7 @@ section{position:relative;}
 @keyframes pingdot{0%{box-shadow:0 0 0 0 rgba(140,226,140,.5);}70%{box-shadow:0 0 0 8px rgba(140,226,140,0);}100%{box-shadow:0 0 0 0 rgba(140,226,140,0);}}
 .assist-card strong{font-size:1rem;}
 .assist-card p{font-size:.86rem;color:#E6EBF7;margin-top:10px;}
-.assist-card .a-row{display:flex;justify-content:space-between;font-size:.82rem;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);color:#DCE3F3;}
+.assist-card .a-row{display:flex;justify-content:space-between;font-size:.82rem;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);color:#EEF1FA;}
 @media (max-width:860px){.planes{grid-template-columns:1fr;padding:36px 26px;}}
 
 /* ============ FRASES MARQUEE ============ */
@@ -473,10 +473,10 @@ footer{background:#3B3E1A;color:#E9EAD9;padding:64px 0 30px;position:relative;ov
 
 /* ============ CONTACTO — guardia 24 hs y sucursales ============ */
 /* Degradado fijo de Sepelios: el bloque lleva siempre texto claro, no se aclara en modo oscuro. */
-.urgent-card{position:relative;overflow:hidden;border-radius:18px;padding:34px 36px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;background:linear-gradient(150deg,#072452,#133D7D 70%,#2568C5 165%);color:#EEF1FA;box-shadow:var(--shadow-1);}
+.urgent-card{position:relative;overflow:hidden;border-radius:18px;padding:34px 36px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;background:linear-gradient(150deg,#072452,#133D7D 70%,#2568C5 190%);color:#EEF1FA;box-shadow:var(--shadow-1);}
 .urgent-card .uc-body{max-width:56ch;}
 .urgent-card h2,.urgent-card h3{color:#fff;font-size:clamp(1.3rem,2.4vw,1.75rem);margin-top:8px;}
-.urgent-card p{color:#E3E9F7;font-size:.95rem;margin-top:10px;}
+.urgent-card p{color:#F1F4FB;font-size:.95rem;margin-top:10px;}
 .urgent-card .uc-actions{display:flex;flex-wrap:wrap;gap:12px;}
 .urgent-card .btn-primary{background:#fff;color:#0B2352;}
 .urgent-card .btn-outline{border-color:#ffffff59;color:#fff;}
@@ -677,7 +677,7 @@ footer{background:#3B3E1A;color:#E9EAD9;padding:64px 0 30px;position:relative;ov
 .sp-ages li + li{margin-top:10px;}
 .sp-ages strong{font-family:var(--font-display);font-size:1.4rem;font-weight:500;}
 .sp-ages span{color:var(--ink-soft);font-size:.92rem;}
-.sp-homenaje{background:radial-gradient(120% 140% at 85% 0%,#777B3B 0%,#3B3E1A 60%,#262812 100%);color:#F4F4EC;padding:64px 0;}
+.sp-homenaje{background:radial-gradient(120% 140% at 85% 0%,#666A32 0%,#3B3E1A 60%,#262812 100%);color:#F4F4EC;padding:64px 0;}
 .sp-homenaje-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;}
 .sp-homenaje h2{color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 8px;}
 .sp-homenaje p{color:#F1F2E4;margin:0;max-width:52ch;}
@@ -795,7 +795,7 @@ main :where(a[href^="tel:"], a[href^="mailto:"], dd a, span > a, p a):where(:not
     --ink:#F4F4EC; --ink-soft:#D2D4C4; --ink-faint:#A2A592;
     --border:#3D4430; --border-soft:#303624;
     --sepelios-ink:#C5D493; --social-ink:#C5D493; --memorial-ink:#C5D493; --memorial-deep:#C5D493;
-    --btn-primary-bg:#777B3B;
+    --btn-primary-bg:#62662F;
     --sp-light:rgba(244,244,236,.07); --sp-line:rgba(244,244,236,.10);
   } 
 :root[data-theme="dark"] body.page-sepelios footer{background:#13170C;}
@@ -814,7 +814,7 @@ main :where(a[href^="tel:"], a[href^="mailto:"], dd a, span > a, p a):where(:not
     --ink:#F4F4EC; --ink-soft:#D2D4C4; --ink-faint:#A2A592;
     --border:#3D4430; --border-soft:#303624;
     --sepelios-ink:#C5D493; --social-ink:#C5D493; --memorial-ink:#C5D493; --memorial-deep:#C5D493;
-    --btn-primary-bg:#777B3B;
+    --btn-primary-bg:#62662F;
     --sp-light:rgba(244,244,236,.07); --sp-line:rgba(244,244,236,.10);
   }
   :root:not([data-theme="light"]) body.page-sepelios footer{background:#13170C;}
@@ -895,7 +895,7 @@ main :where(a[href^="tel:"], a[href^="mailto:"], dd a, span > a, p a):where(:not
 @media (max-width:700px){.cv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.cv-body{padding:12px 12px 14px;}.cv-body p{font-size:.8rem;}}
 .page-convenios .benefit-note{margin-top:30px;}
 
-.cv-cta{background:radial-gradient(120% 120% at 85% 0%,#3E84AB 0%,#124964 55%,#0C2230 100%);color:#F4F4EC;padding:80px 0;margin-top:0;}
+.cv-cta{background:radial-gradient(120% 120% at 85% 0%,#2F6C8E 0%,#124964 55%,#0C2230 100%);color:#F4F4EC;padding:80px 0;margin-top:0;}
 .cv-cta-inner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center;}
 .cv-cta-num{font-family:var(--font-display);font-size:clamp(4rem,10vw,7.5rem);line-height:.9;color:#fff;}
 .cv-cta-txt{font-family:var(--font-display);font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.4;color:#EAF2F8;max-width:34ch;margin-bottom:24px;}
@@ -983,3 +983,15 @@ main :where(a[href^="tel:"], a[href^="mailto:"], dd a, span > a, p a):where(:not
   .hero-scrim{background:linear-gradient(180deg,rgba(17,20,42,.32) 0%,rgba(17,20,42,.14) 22%,rgba(17,20,42,.46) 40%,rgba(17,20,42,.72) 62%,rgba(17,20,42,.92) 100%);}
   .hero[data-active="social"] .hero-scrim{background:linear-gradient(180deg,rgba(17,20,42,.42) 0%,rgba(17,20,42,.24) 22%,rgba(17,20,42,.56) 40%,rgba(17,20,42,.78) 62%,rgba(17,20,42,.93) 100%);}
 }
+
+/* ============ Homenajes reales (cargados desde el panel) ============ */
+.tribute-search{max-width:460px;margin:22px auto 0;text-align:center;}
+.tribute-search[hidden]{display:none;}
+.tribute-search label{display:block;font-size:.85rem;font-weight:600;margin-bottom:8px;color:var(--ink);}
+.tribute-search div{display:flex;gap:10px;}
+.tribute-search input{flex:1;min-width:0;min-height:46px;padding:10px 14px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--ink-faint);border-radius:var(--radius-btn);}
+.tribute-search .btn{border-color:var(--ink-faint);}
+.tribute-search p{font-size:.85rem;color:var(--ink-soft);margin:10px 0 0;min-height:1.2em;}
+.tribute-track.is-static{animation:none;width:auto;flex-wrap:wrap;justify-content:center;}
+.tribute-dialog-message{white-space:pre-line;overflow-wrap:anywhere;}
+.motion-row[hidden]{display:none;}
