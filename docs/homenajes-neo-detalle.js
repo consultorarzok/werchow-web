@@ -27,9 +27,12 @@ $input.all().forEach((it, i) => {
     const datos = [...bloque.matchAll(/class="hs-activity-detail">\s*<span[^>]*>([\s\S]*?)<\/span>/g)].map((m) => limpio(m[1])).filter(Boolean);
     if (/^velatorio/i.test(tipo)) {
       r.velatorio_lugar = nombre;
-      r.velatorio_desde = momento(datos.find((d) => /^desde/i.test(d)));
-      r.velatorio_hasta = momento(datos.find((d) => /^hasta/i.test(d)));
-      r.velatorio_dir = datos.find((d) => !/^(desde|hasta)/i.test(d)) || null;
+      // a veces Neo lo escribe en un solo renglón: "10/11 12:00hs a 22:00hs"
+      const corrido = /^(\d{1,2}\/\d{1,2})\s+(\d{1,2}:\d{2})\s*hs\s+a\s+(\d{1,2}:\d{2})\s*hs$/i;
+      const r1 = datos.map((d) => corrido.exec(d)).find(Boolean);
+      r.velatorio_desde = r1 ? momento(r1[1] + ' ' + r1[2]) : momento(datos.find((d) => /^desde/i.test(d)));
+      r.velatorio_hasta = r1 ? momento(r1[1] + ' ' + r1[3]) : momento(datos.find((d) => /^hasta/i.test(d)));
+      r.velatorio_dir = datos.find((d) => !/^(desde|hasta)/i.test(d) && !corrido.test(d)) || null;
     } else if (/^(cementerio|crematorio)/i.test(tipo)) {
       r.destino_tipo = /^crem/i.test(tipo) ? 'Crematorio' : 'Cementerio';
       r.destino_lugar = nombre;
