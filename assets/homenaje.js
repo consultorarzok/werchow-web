@@ -20,7 +20,11 @@
   function pintar(d){
     var h = d.h;
     document.title = 'En memoria de ' + h.nombre + ' — Werchow';
-    $('hmFoto').src = API.replace(/homenaje$/, 'homenajes-foto') + '?id=' + encodeURIComponent(h.id) + '&v=' + h.v;
+    $('hmFoto').referrerPolicy = 'no-referrer';
+    $('hmFoto').onerror = function(){ this.hidden = true; };
+    $('hmFoto').src = h.origen === 'neo' ? h.foto_url : API.replace(/homenaje$/, 'homenajes-foto') + '?id=' + encodeURIComponent(h.id) + '&v=' + h.v;
+    // Los que vienen de Neo pueden tener mensajes dejados allá: se enlaza.
+    if (h.origen === 'neo' && h.enlace){ $('hmNeo').href = h.enlace; $('hmNeo').parentElement.hidden = false; }
     $('hmFoto').alt = 'Foto de ' + h.nombre;
     $('hmNombre').textContent = h.nombre;
     $('hmFechas').textContent = [fecha(h.nacimiento), fecha(h.fallecimiento)].filter(Boolean).join(' – ');

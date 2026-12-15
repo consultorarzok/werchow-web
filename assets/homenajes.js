@@ -12,13 +12,12 @@
   function fecha(iso){ return iso.split('-').reverse().join('/'); }
   function fechas(h){ return [h.nacimiento, h.fallecimiento].filter(Boolean).map(fecha).join(' – '); }
 
-  // Los de Neo llevan a su homenaje en Neo; los del panel, a su página en esta web.
+  // Cada homenaje, venga de Neo o del panel, tiene su página en esta web.
   function tarjeta(h, copia){
     var neo = h.origen === 'neo';
     var b = document.createElement('a');
     b.className = 'tribute';
-    b.href = neo ? h.enlace : 'homenaje.html?id=' + encodeURIComponent(h.id);
-    if (neo){ b.target = '_blank'; b.rel = 'noopener'; }
+    b.href = 'homenaje.html?id=' + encodeURIComponent(h.id);
     if (copia){ b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
     var marco = document.createElement('span'); marco.className = 'tribute-portrait';
     var img = document.createElement('img'); img.alt = ''; img.referrerPolicy = 'no-referrer';

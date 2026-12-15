@@ -1037,3 +1037,5 @@ main :where(a[href^="tel:"], a[href^="mailto:"], dd a, span > a, p a):where(:not
 .hm-muro img{max-width:100%;max-height:420px;border-radius:12px;margin-top:10px;display:block;}
 .hm-m-de{margin:8px 0 0;font-size:.85rem;font-weight:700;color:var(--ink-soft);}
 .hm-vacio{color:var(--ink-soft);}
+.hm-neo{margin:12px 0 0;}
+.hm-neo a{color:var(--ink);font-weight:700;display:inline-block;padding:10px 0;}

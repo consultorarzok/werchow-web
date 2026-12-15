@@ -178,7 +178,7 @@
         sm.textContent = (h.fallecimiento ? rango(h.nacimiento, h.fallecimiento) : '') + (neo ? ' · De Neo' : '') + (h.estado === 'oculto' ? ' · Oculto' : ' · Publicado');
         txt.append(s, sm);
         var acc = document.createElement('div'); acc.className = 'pn-acciones';
-        if (!neo && h.estado !== 'oculto'){
+        if (h.estado !== 'oculto'){
           var pag = document.createElement('a'); pag.className = 'pn-btn pn-sec'; pag.href = 'homenaje.html?id=' + encodeURIComponent(h.id);
           pag.target = '_blank'; pag.textContent = 'Ver página'; pag.setAttribute('aria-label', 'Ver página: ' + h.nombre);
           acc.append(pag);
