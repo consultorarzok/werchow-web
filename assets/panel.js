@@ -148,9 +148,18 @@
     var b = document.createElement('button'); b.type = 'button'; b.className = 'pn-btn pn-sec';
     b.textContent = texto; b.setAttribute('aria-label', texto + ': ' + nombre); b.addEventListener('click', accion); return b;
   }
+  // Neo se lee cada hora; si pasan más de 3 sin una lectura buena, se avisa acá.
+  function estadoNeo(visto){
+    if (!visto) return '';
+    var t = new Date(visto), cuando = t.toLocaleString('es-AR', {timeZone:'America/Argentina/Jujuy', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false});
+    return Date.now() - t.getTime() > 3 * 3600e3
+      ? 'Atención: no se pueden traer homenajes de Neo desde el ' + cuando + '. Avise al soporte.'
+      : 'Homenajes de Neo al día (última lectura: ' + cuando + ').';
+  }
   function listar(q){
     return pedir({accion:'listar', q:q}).then(function(d){
       var ul = $('lista'); ul.textContent = '';
+      $('neoEstado').textContent = estadoNeo(d.neo_visto);
       if (!d.items.length){
         var vacio = document.createElement('li');
         vacio.textContent = q ? 'No hay homenajes con ese nombre.' : 'Todavía no hay homenajes cargados.';
@@ -158,13 +167,22 @@
       }
       d.items.forEach(function(h){
         var li = document.createElement('li'); li.className = 'pn-item';
-        var img = new Image(); img.alt = ''; img.src = 'data:image/jpeg;base64,' + h.miniatura;
+        var img = new Image(); img.alt = ''; var neo = h.origen === 'neo';
+        img.referrerPolicy = 'no-referrer'; img.src = neo ? h.foto_url : 'data:image/jpeg;base64,' + h.miniatura;
         var txt = document.createElement('div'), s = document.createElement('strong'), sm = document.createElement('small');
         s.textContent = h.nombre;
-        sm.textContent = rango(h.nacimiento, h.fallecimiento) + (h.estado === 'oculto' ? ' · Oculto' : ' · Publicado');
+        sm.textContent = (h.fallecimiento ? rango(h.nacimiento, h.fallecimiento) : '') + (neo ? ' · De Neo' : '') + (h.estado === 'oculto' ? ' · Oculto' : ' · Publicado');
         txt.append(s, sm);
         var acc = document.createElement('div'); acc.className = 'pn-acciones';
-        acc.append(
+        var ocultar = boton(h.estado === 'oculto' ? 'Publicar' : 'Ocultar', h.nombre, function(){
+            var nuevo = h.estado === 'oculto' ? 'publicado' : 'oculto';
+            cambiar({accion:'estado', id:h.id, estado:nuevo}, h.nombre + (nuevo === 'oculto' ? ' ya no se ve en la web.' : ' volvió a publicarse.'), this);
+          });
+        if (neo){
+          var ver = document.createElement('a'); ver.className = 'pn-btn pn-sec'; ver.href = h.enlace; ver.target = '_blank'; ver.rel = 'noopener';
+          ver.textContent = 'Ver en Neo'; ver.setAttribute('aria-label', 'Ver en Neo: ' + h.nombre);
+          acc.append(ver, ocultar);
+        } else acc.append(
           boton('Editar', h.nombre, function(){
             limpiar(); editando = h;
             $('nombre').value = h.nombre; $('nacimiento').value = h.nacimiento || ''; $('fallecimiento').value = h.fallecimiento; $('mensaje').value = h.mensaje;
@@ -172,10 +190,7 @@
             $('cargaTitulo').textContent = 'Editar homenaje'; $('revisar').textContent = 'Revisar y guardar'; $('limpiar').textContent = 'Cancelar edición';
             vista(); $('aviso').textContent = ''; $('nombre').focus(); $('carga').scrollIntoView();
           }),
-          boton(h.estado === 'oculto' ? 'Publicar' : 'Ocultar', h.nombre, function(){
-            var nuevo = h.estado === 'oculto' ? 'publicado' : 'oculto';
-            cambiar({accion:'estado', id:h.id, estado:nuevo}, h.nombre + (nuevo === 'oculto' ? ' ya no se ve en la web.' : ' volvió a publicarse.'), this);
-          }),
+          ocultar,
           boton('Eliminar', h.nombre, function(){
             var b = this;
             confirmar('¿Eliminar este homenaje?', h.nombre + '\nSe borra la foto y el texto. No se puede deshacer.', 'Eliminar', img.src)

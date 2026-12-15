@@ -39,29 +39,37 @@
   });
 
   /* ---------- Homenajes reales ----------
-     Si no hay ninguno cargado (o el servicio no responde) quedan las tarjetas de ejemplo. */
+     Si no hay ninguno (o el servicio no responde) queda un enlace a Neo. */
   var API = 'https://n8n.consultorarz.com/webhook/werchow-homenajes';
   var search = document.getElementById('tributeSearch');
   var status = document.getElementById('tributeStatus');
   var toggle = document.querySelector('[data-motion-toggle="tributeTrack"]');
 
   function fecha(iso){ return iso.split('-').reverse().join('/'); }
+  function fechas(h){ return [h.nacimiento, h.fallecimiento].filter(Boolean).map(fecha).join(' – '); }
 
+  // Los de Neo son un enlace a su homenaje (allá se dejan mensajes); los del panel abren la ficha.
   function tarjeta(h, copia){
-    var base = API + '-foto?id=' + encodeURIComponent(h.id) + '&v=' + h.v;
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'tribute';
+    var neo = h.origen === 'neo';
+    var base = neo ? '' : API + '-foto?id=' + encodeURIComponent(h.id) + '&v=' + h.v;
+    var b = document.createElement(neo ? 'a' : 'button');
+    b.className = 'tribute';
     if (copia){ b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
-    b.dataset.name = h.nombre;
-    b.dataset.dates = (h.nacimiento ? fecha(h.nacimiento) + ' – ' : '') + fecha(h.fallecimiento);
-    b.dataset.message = h.mensaje || '';
-    b.dataset.photo = base;
+    if (neo){
+      b.href = h.enlace; b.target = '_blank'; b.rel = 'noopener';
+    } else {
+      b.type = 'button';
+      b.dataset.name = h.nombre; b.dataset.dates = fechas(h); b.dataset.message = h.mensaje || ''; b.dataset.photo = base;
+    }
     var marco = document.createElement('span'); marco.className = 'tribute-portrait';
-    var img = document.createElement('img'); img.alt = ''; img.loading = 'lazy'; img.src = base + '&t=mini';
+    var img = document.createElement('img'); img.alt = ''; img.referrerPolicy = 'no-referrer';
+    img.onerror = function(){ marco.textContent = h.nombre.charAt(0); };
+    img.src = neo ? h.foto_url : base + '&t=mini';
     marco.appendChild(img);
     var n = document.createElement('span'); n.className = 'tribute-name'; n.textContent = h.nombre;
-    var d = document.createElement('span'); d.className = 'tribute-date'; d.textContent = b.dataset.dates;
+    var d = document.createElement('span'); d.className = 'tribute-date'; d.textContent = fechas(h);
     b.append(marco, n, d);
+    if (neo){ var v = document.createElement('span'); v.className = 'tribute-ver'; v.textContent = 'Ver homenaje'; b.appendChild(v); }
     return b;
   }
 
@@ -83,20 +91,31 @@
       .then(function(d){ if (!d.ok) throw new Error('respuesta'); return d.items; });
   }
 
+  var nota = document.getElementById('tributeNote');
+  function sinDatos(){
+    nota.textContent = 'Vea los homenajes en ';
+    var a = document.createElement('a'); a.href = 'https://werchow.neo.hn/'; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'Neo Homenajes'; nota.appendChild(a);
+    if (toggle) toggle.parentElement.hidden = true;
+  }
   traer('').then(function(items){
-    if (!items.length) return;
+    if (!items.length){ sinDatos(); return; }
     pintar(items);
     search.hidden = false;
-    document.getElementById('tributeNote').textContent = 'Toque una foto o un nombre para ver el homenaje completo';
+    nota.textContent = 'Toque una foto para ver el homenaje y dejar su mensaje';
     document.getElementById('tributeLead').textContent = 'Un espacio para recordar a quienes ya no están.';
-  }).catch(function(){});
+  }).catch(sinDatos);
 
   search.addEventListener('submit', function(e){
     e.preventDefault();
     var q = document.getElementById('tributeQ').value.trim();
     status.textContent = 'Buscando…';
     traer(q).then(function(items){
-      if (!items.length){ status.textContent = 'No encontramos homenajes con ese nombre.'; return; }
+      if (!items.length){
+        status.textContent = 'No encontramos homenajes recientes con ese nombre. ';
+        var a = document.createElement('a'); a.href = 'https://werchow.neo.hn/'; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'Buscar en el archivo de Neo'; status.appendChild(a); return;
+      }
       pintar(items);
       status.textContent = q ? (items.length === 1 ? '1 homenaje encontrado.' : items.length + ' homenajes encontrados.') : '';
     }).catch(function(){ status.textContent = 'No se pudo buscar en este momento. Intente de nuevo.'; });
