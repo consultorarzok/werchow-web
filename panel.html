@@ -54,6 +54,30 @@
         <textarea id="mensaje" rows="5" maxlength="800"></textarea>
         <p class="pn-cuenta"><span id="cuenta">0</span> de 800</p>
 
+        <label for="frase">Frase de despedida <span class="pn-opc">(opcional)</span></label>
+        <input id="frase" maxlength="160" autocomplete="off" placeholder="El amor permanece">
+
+        <fieldset class="pn-servicio">
+          <legend>Datos del servicio <span class="pn-opc">(complete solo lo que corresponda)</span></legend>
+          <label for="velatorio_lugar">Lugar del velatorio</label>
+          <input id="velatorio_lugar" maxlength="120" autocomplete="off" placeholder="Sala, o En domicilio">
+          <label for="velatorio_dir">Dirección del velatorio</label>
+          <input id="velatorio_dir" maxlength="200" autocomplete="off">
+          <p class="pn-opc">Si es un domicilio particular, confirme con la familia que quiere publicarlo.</p>
+          <div class="pn-dos">
+            <div><label for="velatorio_desde">Desde</label><input id="velatorio_desde" type="datetime-local"></div>
+            <div><label for="velatorio_hasta">Hasta</label><input id="velatorio_hasta" type="datetime-local"></div>
+          </div>
+          <label for="salida">Salida del cortejo</label>
+          <input id="salida" type="datetime-local">
+          <div class="pn-dos">
+            <div><label for="destino_tipo">Destino</label><select id="destino_tipo"><option>Cementerio</option><option>Crematorio</option></select></div>
+            <div><label for="destino_hora">Día y hora</label><input id="destino_hora" type="datetime-local"></div>
+          </div>
+          <label for="destino_lugar">Nombre del cementerio o crematorio</label>
+          <input id="destino_lugar" maxlength="120" autocomplete="off">
+        </fieldset>
+
         <label for="foto">Foto</label>
         <input id="foto" type="file" accept="image/jpeg,image/png,image/webp">
         <fieldset id="encuadre" hidden>
@@ -78,6 +102,15 @@
         <p class="pn-v-msj" id="vMsj"></p>
       </aside>
     </div>
+
+    <section class="pn-card" aria-labelledby="msjTitulo">
+      <div class="pn-lista-cab">
+        <h2 id="msjTitulo">Mensajes de visitantes</h2>
+        <button type="button" class="pn-btn pn-sec" id="msjRecargar">Actualizar</button>
+      </div>
+      <p id="msjEstado" role="status"></p>
+      <ul id="mensajes" class="pn-lista"></ul>
+    </section>
 
     <section class="pn-card" aria-labelledby="listaTitulo">
       <div class="pn-lista-cab">

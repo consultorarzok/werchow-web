@@ -18,6 +18,7 @@ const iso = (s) => {
 };
 const lista = items.map((x) => {
   const f = String(x.fechas || '').split(/[—–-]/).map(iso);
+  if (f[0] && f[1] && f[0] > f[1]) f.reverse();
   return { hash: x.hash, nombre: nombre(x.name), nacimiento: f.length > 1 ? f[0] : null, fallecimiento: f.length > 1 ? f[1] : f[0] || null,
     foto_url: x.foto || x.fotoFallback, enlace: 'https://werchow.neo.hn/?n_homenaje=' + x.hash + '&lang=es' };
 });

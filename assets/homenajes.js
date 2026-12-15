@@ -1,42 +1,6 @@
 (function(){
-  var dialog = document.getElementById('tributeDialog');
   var track = document.getElementById('tributeTrack');
-  if (!dialog || !track) return;
-
-  var photo = document.getElementById('tdPhoto');
-  var name = document.getElementById('tdName');
-  var dates = document.getElementById('tdDates');
-  var message = document.getElementById('tdMessage');
-
-  function openTribute(btn){
-    photo.src = btn.dataset.photo;
-    photo.alt = btn.dataset.name;
-    message.hidden = !btn.dataset.message;
-    name.textContent = btn.dataset.name;
-    dates.textContent = btn.dataset.dates;
-    message.textContent = btn.dataset.message;
-    track.classList.add('is-paused');
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-  }
-
-  // Delegado en la cinta: también abren las copias que la cinta repite para dar la vuelta
-  // (esas van con aria-hidden para el lector de pantalla, pero se ven y se tocan igual).
-  track.addEventListener('click', function(e){
-    var btn = e.target.closest('.tribute');
-    if (btn && btn.dataset.name) openTribute(btn);
-  });
-
-  dialog.querySelectorAll('[data-close]').forEach(function(b){
-    b.addEventListener('click', function(){ dialog.close(); });
-  });
-
-  dialog.addEventListener('click', function(e){
-    if (e.target === dialog) dialog.close();
-  });
-
-  dialog.addEventListener('close', function(){
-    track.classList.remove('is-paused');
-  });
+  if (!track) return;
 
   /* ---------- Homenajes reales ----------
      Si no hay ninguno (o el servicio no responde) queda un enlace a Neo. */
@@ -48,28 +12,23 @@
   function fecha(iso){ return iso.split('-').reverse().join('/'); }
   function fechas(h){ return [h.nacimiento, h.fallecimiento].filter(Boolean).map(fecha).join(' – '); }
 
-  // Los de Neo son un enlace a su homenaje (allá se dejan mensajes); los del panel abren la ficha.
+  // Los de Neo llevan a su homenaje en Neo; los del panel, a su página en esta web.
   function tarjeta(h, copia){
     var neo = h.origen === 'neo';
-    var base = neo ? '' : API + '-foto?id=' + encodeURIComponent(h.id) + '&v=' + h.v;
-    var b = document.createElement(neo ? 'a' : 'button');
+    var b = document.createElement('a');
     b.className = 'tribute';
+    b.href = neo ? h.enlace : 'homenaje.html?id=' + encodeURIComponent(h.id);
+    if (neo){ b.target = '_blank'; b.rel = 'noopener'; }
     if (copia){ b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
-    if (neo){
-      b.href = h.enlace; b.target = '_blank'; b.rel = 'noopener';
-    } else {
-      b.type = 'button';
-      b.dataset.name = h.nombre; b.dataset.dates = fechas(h); b.dataset.message = h.mensaje || ''; b.dataset.photo = base;
-    }
     var marco = document.createElement('span'); marco.className = 'tribute-portrait';
     var img = document.createElement('img'); img.alt = ''; img.referrerPolicy = 'no-referrer';
     img.onerror = function(){ marco.textContent = h.nombre.charAt(0); };
-    img.src = neo ? h.foto_url : base + '&t=mini';
+    img.src = neo ? h.foto_url : API + '-foto?id=' + encodeURIComponent(h.id) + '&v=' + h.v + '&t=mini';
     marco.appendChild(img);
     var n = document.createElement('span'); n.className = 'tribute-name'; n.textContent = h.nombre;
     var d = document.createElement('span'); d.className = 'tribute-date'; d.textContent = fechas(h);
     b.append(marco, n, d);
-    if (neo){ var v = document.createElement('span'); v.className = 'tribute-ver'; v.textContent = 'Ver homenaje'; b.appendChild(v); }
+    var v = document.createElement('span'); v.className = 'tribute-ver'; v.textContent = 'Ver homenaje'; b.appendChild(v);
     return b;
   }
 

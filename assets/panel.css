@@ -68,3 +68,12 @@ body.pn{background:var(--bg);color:var(--ink);min-height:100vh;}
   #buscar{flex:1 1 100%;}
 }
 :root[data-theme="dark"] body.pn{color-scheme:dark;}
+
+.pn select{width:100%;min-height:46px;padding:10px 12px;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--ink-faint);border-radius:10px;}
+.pn select:focus-visible{outline:3px solid var(--social-ink);outline-offset:2px;}
+.pn .pn-servicio{border-top:1px solid var(--border);margin-top:22px;padding-top:6px;min-width:0;}
+.pn-msj{padding:16px 0;border-top:1px solid var(--border);overflow-wrap:anywhere;}
+.pn-msj p{margin:6px 0;white-space:pre-line;}
+.pn-msj img{max-width:220px;max-height:220px;border-radius:10px;display:block;margin:8px 0;}
+.pn-msj .pn-acciones{margin-top:10px;}
+.pn-msj .pn-btn{min-height:44px;padding:8px 14px;font-size:.85rem;}

@@ -138,6 +138,7 @@ def main():
     testimonios = read('testimonios')
     nosotros = read('nosotros')
     homenajes = read('homenajes')
+    homenaje = read('homenaje')
     convenios = read('convenios')
     planes = read('planes')
     sepelios = read('sepelios')
@@ -169,6 +170,13 @@ def main():
             title='Reseñas — Werchow',
             description='Familias que ya confiaron en Werchow: reseñas reales en Google, con nombre, tal cual figuran en nuestra ficha.',
             main=page_meta('08', 'Reseñas') + testimonios,
+        ),
+        'homenaje.html': dict(
+            active='HOMENAJES',
+            title='Homenaje — Werchow',
+            description='Un espacio para recordar y acompañar a la familia.',
+            main=homenaje,
+            extra_scripts='<script src="assets/homenaje.js"></script>\n',
         ),
         'homenajes.html': dict(
             active='HOMENAJES',

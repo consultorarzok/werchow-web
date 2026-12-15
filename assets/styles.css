@@ -1000,3 +1000,40 @@ main :where(a[href^="tel:"], a[href^="mailto:"], dd a, span > a, p a):where(:not
 .tribute-track.is-static{animation:none;width:auto;flex-wrap:wrap;justify-content:center;}
 .tribute-dialog-message{white-space:pre-line;overflow-wrap:anywhere;}
 .motion-row[hidden]{display:none;}
+
+/* ---------- Página de cada homenaje ---------- */
+.hm [hidden]{display:none !important;}
+.hm-wrap{max-width:620px;margin:0 auto;padding:0 16px;}
+.hm-estado,.hm-volver{text-align:center;color:var(--ink-soft);}
+.hm-volver a{color:inherit;font-weight:700;display:inline-block;padding:12px 8px;}
+.hm-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 22px;margin-bottom:18px;box-shadow:var(--shadow-1);}
+.hm-card h2{font-size:1.5rem;margin:0 0 16px;color:var(--ink);}
+.hm-card h3{font-size:1.15rem;margin:26px 0 4px;color:var(--ink);}
+.hm-cab{text-align:center;}
+.hm-foto{width:160px;height:160px;border-radius:50%;object-fit:cover;border:2px solid var(--memorial);margin:0 auto 18px;display:block;}
+.hm-ante{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--memorial-deep);margin:0;}
+.hm-cab h1{font-size:clamp(1.8rem,7vw,2.6rem);margin:8px 0;color:var(--ink);text-wrap:balance;overflow-wrap:anywhere;}
+.hm-fechas{letter-spacing:.1em;font-size:.9rem;color:var(--ink-soft);margin:0 0 14px;}
+.hm-frase{font-family:var(--font-display);font-size:1.2rem;line-height:1.4;margin:0 0 14px;color:var(--ink);}
+.hm-texto{white-space:pre-line;overflow-wrap:anywhere;line-height:1.6;color:var(--ink-soft);margin:0 0 18px;}
+.hm-card dl{margin:0;}
+.hm-card dl>div{padding:12px 0;border-top:1px solid var(--border);}
+.hm-card dt{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--memorial-deep);margin-bottom:4px;}
+.hm-card dd{margin:0;line-height:1.6;color:var(--ink);overflow-wrap:anywhere;}
+.hm-card dd a{color:inherit;font-weight:700;display:inline-block;padding:10px 0;}
+.hm-gestos{display:flex;flex-wrap:wrap;gap:10px;}
+.hm-gestos .btn{flex:1 1 200px;justify-content:center;border-color:var(--ink-faint);}
+.hm-gestos span{font-weight:800;margin-left:6px;}
+.hm-card .btn:disabled{opacity:.6;cursor:default;}
+.hm-aviso{font-size:.88rem;color:var(--ink-soft);margin:10px 0 0;min-height:1.2em;}
+.hm-card label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px;color:var(--ink);}
+.hm-card label span{font-weight:400;color:var(--ink-soft);}
+.hm-card input,.hm-card textarea{width:100%;min-height:46px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ink-faint);border-radius:10px;}
+.hm-card form .btn{margin-top:18px;width:100%;justify-content:center;border-color:var(--ink-faint);}
+.hm-card .hm-trampa{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;}
+.hm-muro{list-style:none;margin:0;padding:0;}
+.hm-muro li{padding:16px 0;border-top:1px solid var(--border);}
+.hm-m-texto{margin:0;white-space:pre-line;overflow-wrap:anywhere;line-height:1.6;color:var(--ink);}
+.hm-muro img{max-width:100%;max-height:420px;border-radius:12px;margin-top:10px;display:block;}
+.hm-m-de{margin:8px 0 0;font-size:.85rem;font-weight:700;color:var(--ink-soft);}
+.hm-vacio{color:var(--ink-soft);}

@@ -1,0 +1,54 @@
+<section class="section section-alt hm" id="homenaje">
+  <div class="hm-wrap">
+    <p class="hm-estado" id="hmEstado" role="status">Cargando el homenaje…</p>
+
+    <div id="hmTodo" hidden>
+      <header class="hm-card hm-cab">
+        <img id="hmFoto" class="hm-foto" alt="">
+        <p class="hm-ante">En memoria de</p>
+        <h1 id="hmNombre"></h1>
+        <p class="hm-fechas" id="hmFechas"></p>
+        <p class="hm-frase" id="hmFrase" hidden></p>
+        <p class="hm-texto" id="hmTexto" hidden></p>
+        <button type="button" class="btn btn-outline" id="hmCompartir">Compartir</button>
+        <p class="hm-aviso" id="hmCompartido" role="status"></p>
+      </header>
+
+      <section class="hm-card" id="hmServicio" aria-labelledby="hmServicioT" hidden>
+        <h2 id="hmServicioT">Información del servicio</h2>
+        <dl id="hmServicioLista"></dl>
+      </section>
+
+      <section class="hm-card" aria-labelledby="hmAcompT">
+        <h2 id="hmAcompT">Acompañar a la familia</h2>
+        <div class="hm-gestos">
+          <button type="button" class="btn btn-outline" data-gesto="vela">Encender una vela <span id="hmVelas">0</span></button>
+          <button type="button" class="btn btn-outline" data-gesto="abrazo">Enviar un abrazo <span id="hmAbrazos">0</span></button>
+        </div>
+        <p class="hm-aviso" id="hmGestoMsg" role="status"></p>
+
+        <form id="hmForm" novalidate>
+          <h3>Dejar un mensaje</h3>
+          <label for="hmDe">Su nombre</label>
+          <input id="hmDe" maxlength="60" autocomplete="name" required>
+          <label for="hmPar">Parentesco o vínculo <span>(opcional)</span></label>
+          <input id="hmPar" maxlength="40" placeholder="Amiga, sobrino, compañero de trabajo">
+          <label for="hmMsj">Mensaje</label>
+          <textarea id="hmMsj" rows="4" maxlength="600" required></textarea>
+          <label for="hmAdj">Sumar una foto <span>(opcional)</span></label>
+          <input id="hmAdj" type="file" accept="image/jpeg,image/png,image/webp">
+          <input class="hm-trampa" id="hmWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn btn-outline">Enviar mensaje</button>
+          <p class="hm-aviso" id="hmFormMsg" role="status">El mensaje se publica cuando lo revisa el personal de Werchow.</p>
+        </form>
+      </section>
+
+      <section class="hm-card" aria-labelledby="hmMuroT">
+        <h2 id="hmMuroT">Mensajes y recuerdos</h2>
+        <ul class="hm-muro" id="hmMuro"></ul>
+      </section>
+    </div>
+
+    <p class="hm-volver"><a href="homenajes.html">Volver a todos los homenajes</a></p>
+  </div>
+</section>

@@ -84,6 +84,8 @@
   }
   $('carga').addEventListener('input', vista);
 
+  var SERVICIO = ['frase','velatorio_lugar','velatorio_dir','velatorio_desde','velatorio_hasta','salida','destino_tipo','destino_lugar','destino_hora'];
+
   function limpiar(){
     $('carga').reset(); imagen = null; editando = null; ref = nuevaRef();
     ctx.clearRect(0, 0, 900, 900); lienzo.hidden = false; $('actual').hidden = true; $('encuadre').hidden = true;
@@ -122,8 +124,9 @@
     var datos = {
       accion: editando ? 'editar' : 'crear', id: editando ? editando.id : undefined, ref: editando ? undefined : ref,
       nombre: $('nombre').value.trim(), nacimiento: $('nacimiento').value, fallecimiento: $('fallecimiento').value,
-      mensaje: $('mensaje').value.trim()
+      mensaje: $('mensaje').value.trim(), servicio: {}
     };
+    SERVICIO.forEach(function(k){ datos.servicio[k] = $(k).value.trim(); });
     if (imagen){ datos.foto = jpeg(900, .84).split(',')[1]; datos.miniatura = jpeg(320, .82).split(',')[1]; }
     var oculto = editando && editando.estado === 'oculto';
     var foto = imagen ? jpeg(320, .82) : $('actual').src;
@@ -160,6 +163,7 @@
     return pedir({accion:'listar', q:q}).then(function(d){
       var ul = $('lista'); ul.textContent = '';
       $('neoEstado').textContent = estadoNeo(d.neo_visto);
+      mensajes();
       if (!d.items.length){
         var vacio = document.createElement('li');
         vacio.textContent = q ? 'No hay homenajes con ese nombre.' : 'Todavía no hay homenajes cargados.';
@@ -174,6 +178,11 @@
         sm.textContent = (h.fallecimiento ? rango(h.nacimiento, h.fallecimiento) : '') + (neo ? ' · De Neo' : '') + (h.estado === 'oculto' ? ' · Oculto' : ' · Publicado');
         txt.append(s, sm);
         var acc = document.createElement('div'); acc.className = 'pn-acciones';
+        if (!neo && h.estado !== 'oculto'){
+          var pag = document.createElement('a'); pag.className = 'pn-btn pn-sec'; pag.href = 'homenaje.html?id=' + encodeURIComponent(h.id);
+          pag.target = '_blank'; pag.textContent = 'Ver página'; pag.setAttribute('aria-label', 'Ver página: ' + h.nombre);
+          acc.append(pag);
+        }
         var ocultar = boton(h.estado === 'oculto' ? 'Publicar' : 'Ocultar', h.nombre, function(){
             var nuevo = h.estado === 'oculto' ? 'publicado' : 'oculto';
             cambiar({accion:'estado', id:h.id, estado:nuevo}, h.nombre + (nuevo === 'oculto' ? ' ya no se ve en la web.' : ' volvió a publicarse.'), this);
@@ -188,6 +197,10 @@
             $('nombre').value = h.nombre; $('nacimiento').value = h.nacimiento || ''; $('fallecimiento').value = h.fallecimiento; $('mensaje').value = h.mensaje;
             $('actual').src = img.src; $('actual').hidden = false; lienzo.hidden = true;
             $('cargaTitulo').textContent = 'Editar homenaje'; $('revisar').textContent = 'Revisar y guardar'; $('limpiar').textContent = 'Cancelar edición';
+            SERVICIO.forEach(function(k){
+              var v = (h.servicio || {})[k] || '';
+              $(k).value = /_(desde|hasta|hora)$|^salida$/.test(k) ? v.slice(0, 16) : v || (k === 'destino_tipo' ? 'Cementerio' : '');
+            });
             vista(); $('aviso').textContent = ''; $('nombre').focus(); $('carga').scrollIntoView();
           }),
           ocultar,
@@ -201,6 +214,43 @@
       });
     });
   }
+  /* ---------- mensajes de visitantes ---------- */
+  function mensajes(){
+    return pedir({accion:'mensajes'}).then(function(d){
+      var ul = $('mensajes'); ul.textContent = '';
+      var n = d.items.filter(function(m){ return m.estado === 'pendiente'; }).length;
+      $('msjEstado').textContent = !d.items.length ? 'Todavía no hay mensajes.'
+        : n ? (n === 1 ? '1 mensaje espera su revisión.' : n + ' mensajes esperan su revisión.') : 'No hay mensajes pendientes.';
+      d.items.forEach(function(m){
+        var li = document.createElement('li'); li.className = 'pn-msj';
+        var t = document.createElement('div'), s = document.createElement('strong'), p = document.createElement('p'), sm = document.createElement('small');
+        s.textContent = m.nombre + (m.parentesco ? ' (' + m.parentesco + ')' : '') + ' para ' + m.homenaje;
+        p.textContent = m.texto;
+        sm.textContent = {pendiente:'Sin revisar', publicado:'Publicado', oculto:'Oculto'}[m.estado];
+        t.append(s, p);
+        if (m.foto){ var img = new Image(); img.alt = 'Foto enviada por ' + m.nombre; img.src = 'data:image/jpeg;base64,' + m.foto; t.append(img); }
+        t.append(sm);
+        var acc = document.createElement('div'); acc.className = 'pn-acciones';
+        function mod(etq, estado){
+          return boton(etq, m.nombre, function(){
+            var b = this; b.disabled = true;
+            pedir({accion:'moderar', id:m.id, estado:estado}).then(mensajes).catch(function(e){ b.disabled = false; $('msjEstado').textContent = e.message; });
+          });
+        }
+        if (m.estado !== 'publicado') acc.append(mod('Publicar', 'publicado'));
+        if (m.estado !== 'oculto') acc.append(mod('Ocultar', 'oculto'));
+        acc.append(boton('Borrar', m.nombre, function(){
+          var b = this;
+          confirmar('¿Borrar este mensaje?', m.nombre + ': ' + m.texto + '\nNo se puede deshacer.', 'Borrar').then(function(si){
+            if (si){ b.disabled = true; pedir({accion:'moderar', id:m.id, estado:'borrar'}).then(mensajes).catch(function(e){ b.disabled = false; $('msjEstado').textContent = e.message; }); }
+          });
+        }));
+        li.append(t, acc); ul.appendChild(li);
+      });
+    }).catch(function(e){ $('msjEstado').textContent = e.message; });
+  }
+  $('msjRecargar').addEventListener('click', mensajes);
+
   function cambiar(cuerpo, texto, b){
     b.disabled = true;
     pedir(cuerpo).then(function(){
